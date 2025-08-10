@@ -1,12 +1,17 @@
 [
   {
-    "username": "glxy",
+    "username": "admin",
     "password": "12345",
     "exp": "2025-12-31"
   },
   {
-    "username": "noxxa",
-    "password": "abcde",
-    "exp": "2025-08-15"
+    "username": "user1",
+    "password": "password1",
+    "exp": "2025-09-30"
+  },
+  {
+    "username": "test",
+    "password": "test123",
+    "exp": "2025-10-15"
   }
 ]
