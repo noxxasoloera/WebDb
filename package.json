@@ -1,0 +1,23 @@
+{
+  "name": "db-3d-bot",
+  "version": "1.0.0",
+  "description": "Website 3D + Express + MongoDB + Telegram Bot",
+  "main": "server.js",
+  "scripts": {
+    "start": "concurrently \"node server.js\" \"node bot.js\"",
+    "server": "node server.js",
+    "bot": "node bot.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.8",
+    "bcryptjs": "^2.4.3",
+    "concurrently": "^9.0.0",
+    "express": "^4.19.2",
+    "mongoose": "^7.6.3",
+    "node-telegram-bot-api": "^0.63.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

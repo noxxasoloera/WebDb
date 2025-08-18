@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard — Database</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --p1:#6a00ff; --p2:#00c3ff; --bg1:#0b0b12; --bg2:#0f0829; --bg3:#001a3a; }
+    *{box-sizing:border-box}
+    body{margin:0; color:#fff; font-family:Poppins,system-ui,Arial;
+      background:radial-gradient(1200px 600px at 10% -20%,rgba(106,0,255,.25),transparent),
+                 radial-gradient(1000px 600px at 110% 120%,rgba(0,195,255,.25),transparent),
+                 linear-gradient(160deg,var(--bg1),var(--bg2),var(--bg3)); min-height:100vh; overflow-x:hidden}
+    header{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+    .brand{font-weight:700; letter-spacing:.5px}
+    .btn{border:none;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;color:#000;background:linear-gradient(135deg,var(--p1),var(--p2))}
+    .layout{max-width:1000px;margin:24px auto;padding:0 16px;display:grid;gap:16px}
+    .card{border-radius:20px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+    h3{margin:0 0 10px}
+    input{width:100%;padding:12px;border-radius:12px;border:none;outline:none;background:rgba(0,0,0,.35);color:#fff}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{padding:10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.15)}
+    .muted{opacity:.8}
+    .row{display:flex;gap:8px}
+    .hidden{display:none}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Database</div>
+    <div class="row">
+      <button id="profileBtn" class="btn">👤 Profil</button>
+      <button class="btn" onclick="logout()">Keluar</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h3>Kelola Token</h3>
+      <div class="row">
+        <input id="tokenInput" placeholder="Masukkan token (contoh: TOK-123)" />
+        <button class="btn" onclick="addToken()">Tambah</button>
+      </div>
+      <table>
+        <thead><tr><th>#</th><th>Token</th><th>Dibuat Oleh</th><th>ID</th><th>Aksi</th></tr></thead>
+        <tbody id="tokenList"><tr><td colspan="5" class="muted">Memuat...</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h3>Hak Akses</h3>
+      <p class="muted">Role Anda: <span class="pill" id="rolePill"></span></p>
+      <ul class="muted">
+        <li><b>Owner:</b> add partner, reseller, token; list/del user</li>
+        <li><b>Partner:</b> add reseller, token</li>
+        <li><b>Reseller:</b> add token</li>
+        <li>Semua role bisa <b>add/list/delete token</b> dari dashboard ini.</li>
+      </ul>
+    </section>
+
+    <section id="profileCard" class="card hidden"></section>
+  </main>
+
+  <script>
+    const API = '/api';
+    const u = localStorage.getItem('auth.username');
+    const p = localStorage.getItem('auth.password');
+    const r = localStorage.getItem('auth.role') || '-';
+    const exp = localStorage.getItem('auth.exp') || '';
+
+    if (!u || !p) location.href = 'login.html';
+    document.getElementById('rolePill').textContent = r;
+
+    document.getElementById('profileBtn').onclick = () => {
+      const el = document.getElementById('profileCard');
+      el.classList.remove('hidden');
+      el.innerHTML = `
+        <h3>Profil</h3>
+        <p><b>Username:</b> ${u}</p>
+        <p><b>Password:</b> ${p}</p>
+        <p><b>Role:</b> ${r}</p>
+        <p><b>Exp:</b> ${exp || '-'}</p>
+      `;
+      el.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    async function fetchTokens() {
+      const res = await fetch(API + '/tokens');
+      const data = await res.json();
+      const tbody = document.getElementById('tokenList');
+      if (!data.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="muted">Belum ada token.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = '';
+      data.forEach((t, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${i + 1}</td>
+          <td>${t.value}</td>
+          <td>${t.createdBy || '-'}</td>
+          <td>${t._id}</td>
+          <td><button class="btn" onclick="delToken('${t._id}')">Hapus</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function addToken() {
+      const value = document.getElementById('tokenInput').value.trim();
+      if (!value) return alert('Token kosong');
+      await fetch(API + '/tokens', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ value, createdBy: u || 'web' })
+      });
+      document.getElementById('tokenInput').value = '';
+      fetchTokens();
+    }
+
+    async function delToken(id) {
+      if (!confirm('Hapus token ini?')) return;
+      await fetch(API + '/tokens/' + id, { method: 'DELETE' });
+      fetchTokens();
+    }
+
+    function logout() {
+      localStorage.clear();
+      location.href = 'login.html';
+    }
+
+    fetchTokens();
+  </script>
+</body>
+</html>
