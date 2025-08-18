@@ -1,0 +1,19 @@
+{
+  "name": "Website Database",
+  "version": "1.0.0",
+  "description": "Dashboard 3D (ungu/biru/hitam) + Express + MongoDB + Telegram Bot, login via GitHub Raw",
+  "main": "server.js",
+  "scripts": {
+    "start": "concurrently \"node server.js\" \"node bot.js\"",
+    "server": "node server.js",
+    "bot": "node bot.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "mongoose": "^7.7.0",
+    "node-telegram-bot-api": "^0.64.0",
+    "concurrently": "^9.0.1"
+  }
+}
