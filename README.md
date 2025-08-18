@@ -1,90 +1,115 @@
-# 🚀 RBAC Web + Telegram Bot
+# 🚀 Database 3D + Telegram Bot
 
-Project ini adalah **Website Database + Telegram Bot** dengan sistem **Role-Based Access Control (RBAC)** terhubung MongoDB & JWT Authentication.
+Project ini adalah **Website Dashboard 3D** dengan backend **Express.js + MongoDB** serta integrasi **Telegram Bot**.  
+Dibuat untuk mengelola **Users** (Owner, Partner, Reseller) dan **Tokens** dengan role-based access control.  
 
-## 📌 Fitur Utama
-- 🔑 **Login dengan JWT** (username + password dari bot)
-- 👥 **Role Hierarchy**
-  - Reseller → add/del nomor/token
-  - Partner → tambah reseller + add/del nomor/token
-  - Moderator → tambah partner + add/del nomor/token
-  - Owner → tambah moderator + list nomor/token + add/del
-  - Developer → tambah owner + full akses
-- 🤖 **Telegram Bot** integrasi
-  - `/addreseller`, `/addpartner`, `/addmoderator`, `/addowner`
-  - `/addnomor`, `/addtoken`, `/delnomor`, `/deltoken`, `/listnomor`, `/listtoken`
-- 🌐 **Website Dashboard** (HD + 3D UI, ungu + biru + hitam)
-  - Login
-  - Tambah/Hapus Nomor & Token
-  - List (khusus Owner)
+
+## ✨ Fitur
+- **Website 3D (Frontend)**:
+  - Login dengan **username + password**
+  - Dashboard interaktif dengan tema **ungu, biru, hitam**
+  - Kelola **Token** (Add, List, Delete)
+  - Menu **Profile** (lihat username, password, role, exp)
+  - Hak akses sesuai role:
+    - **Owner**: Add Partner, Reseller, Token + List/Delete User
+    - **Partner**: Add Reseller, Token
+    - **Reseller**: Add Token
+- **Backend (Express + MongoDB)**:
+  - API untuk login, user management, token management
+  - Penyimpanan data di MongoDB (`User`, `Token`)
+- **Telegram Bot**:
+  - Command `/start` untuk menampilkan menu
+  - `/createuser <username> <password> <role> <30d>` → Buat user baru dengan exp
+  - `/listuser` → List semua user
+  - `/deluser <id>` → Hapus user
+  - `/addtoken`, `/listtoken`, `/deltoken` → Kelola token via bot
+
+
 
 ## 📂 Struktur Project
 
-├── index.html   # Frontend login + dashboard UI (HD + 3D) ├── server.js    # Backend Express + JWT + MongoDB ├── bot.js       # Telegram Bot Handler ├── models.js    # Mongoose Schema (User, Nomor, Token) ├── package.json # Dependencies & scripts
+. ├── login.html        # Halaman login ├── index.html        # Dashboard utama ├── server.js         # Backend Express + API ├── bot.js            # Telegram Bot handler ├── config.js         # Konfigurasi (Mongo URI, Bot Token, dll) ├── package.json      # Dependency Node.js └── README.md         # Dokumentasi ini
+
+
 
 ## ⚙️ Instalasi
-1. Clone repository
-```bash
-git clone <repo-url>
-cd <repo-folder>
+1. Clone repository:
+   ```bash
+   git clone https://github.com/username/repo-name.git
+   cd repo-name
 
-2. Install dependencies
-
-
+2. Install dependency:
 
 npm install
 
-3. Buat file .env
+
+3. Konfigurasi MongoDB & Token Bot di config.js:
+
+module.exports = {
+  mongoURI: "mongodb://127.0.0.1:27017/db3d",
+  botToken: "YOUR_TELEGRAM_BOT_TOKEN"
+};
 
 
+4. Jalankan server:
 
-MONGO_URI=mongodb://localhost:27017/rbacdb
-JWT_SECRET=secretjwtkey
-TELEGRAM_TOKEN=your-telegram-bot-token
-DEV_ID=123456789  # telegram user id developer
+npm run start
 
-4. Jalankan server
-
-
+atau
 
 node server.js
 
-5. Jalankan bot
 
+5. Jalankan bot Telegram:
 
+npm run bot
+
+atau
 
 node bot.js
 
-📖 Alur Penggunaan
-
-1. Developer buat Owner via bot (/addowner username).
-
-
-2. Owner bisa buat Moderator, moderator buat Partner, dst.
-
-
-3. User login di website pakai username + password dari bot.
-
-
-4. Website akan memberi akses menu sesuai role.
 
 
 
-🛠 Dependencies
+🌐 Deploy
 
-express
+Frontend bisa dipasang di GitHub Pages / Vercel / Netlify (gunakan raw GitHub link untuk asset).
 
-mongoose
+Backend bisa di-deploy ke Render / Railway / Heroku / VPS.
 
-bcryptjs
-
-jsonwebtoken
-
-node-telegram-bot-api
-
-dotenv
+Pastikan MongoDB (Atlas atau self-hosted) sudah aktif.
 
 
-📜 Lisensi
+
+
+
+👤 Roles
+
+Owner → kontrol penuh (user & token)
+
+Partner → bisa buat reseller & token
+
+Reseller → bisa buat token
+
+Semua Role → bisa add/list/del token via web
+
+
+
+
+📌 Catatan
+
+Gunakan username/password dari MongoDB User collection untuk login di login.html.
+
+Exp user otomatis ditambahkan sesuai input (30d, 60d, dll) ketika membuat user via bot.
+
+Tampilan dashboard sudah 3D + HD dengan warna ungu, biru, hitam.
+
+
+
+🖼️ Preview
+
+
+
+📜 License
 
 MIT License © 2025
