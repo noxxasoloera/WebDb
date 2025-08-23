@@ -1,8 +1,27 @@
 [
   {
-    "username": "admin",
-    "password": "adm123",
-    "role": "owner",
-    "exp": "2025-09-18T00:00:00Z"
+    "username": "owner1",
+    "password": "ownerpass",
+    "role": "owner"
+  },
+  {
+    "username": "dev1",
+    "password": "devpass",
+    "role": "developer"
+  },
+  {
+    "username": "partner1",
+    "password": "partnerpass",
+    "role": "partner"
+  },
+  {
+    "username": "demo",
+    "password": "demo",
+    "role": "owner"
+  },
+  {
+    "username": "reseller1",
+    "password": "resellerpass",
+    "role": "reseller"
   }
 ]
