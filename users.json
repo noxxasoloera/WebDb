@@ -1,27 +1,24 @@
-[
-  {
-    "username": "owner1",
-    "password": "ownerpass",
-    "role": "owner"
-  },
-  {
-    "username": "dev1",
-    "password": "devpass",
-    "role": "developer"
-  },
-  {
-    "username": "partner1",
-    "password": "partnerpass",
-    "role": "partner"
-  },
-  {
-    "username": "demo",
-    "password": "demo",
-    "role": "owner"
-  },
-  {
-    "username": "reseller1",
-    "password": "resellerpass",
-    "role": "reseller"
-  }
-]
+{
+  "users": [
+    {
+      "username": "owner1",
+      "password": "ownerpass",
+      "role": "owner"
+    },
+    {
+      "username": "demo",
+      "password": "demo",
+      "role": "owner"
+    },
+    {
+      "username": "partner1",
+      "password": "partnerpass",
+      "role": "partner"
+    },
+    {
+      "username": "reseller1",
+      "password": "resellerpass",
+      "role": "reseller"
+    }
+  ]
+}
